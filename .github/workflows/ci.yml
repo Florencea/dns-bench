@@ -37,7 +37,7 @@ jobs:
         uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
-          cache: true
+          cache: false
 
       - name: Check formatting
         run: |
@@ -59,8 +59,11 @@ jobs:
       - name: Vulnerability scan (govulncheck)
         uses: golang/govulncheck-action@v1.1.0
         with:
+          go-version-input: ""
           go-version-file: go.mod
           go-package: ./...
+          repo-checkout: false
+          cache: false
 
       - name: Cross-compile static binaries
         run: |
